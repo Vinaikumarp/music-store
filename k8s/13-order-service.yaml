@@ -5,7 +5,7 @@ metadata:
   namespace: music-shop
   labels:
     app.kubernetes.io/name: order-service
-    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/version: "v2.0.0"
     app.kubernetes.io/part-of: music-store
 spec:
   replicas: 1
@@ -15,12 +15,12 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: order-service
-        app.kubernetes.io/version: "1.0.0"
+        app.kubernetes.io/version: "v2.0.0"
         app.kubernetes.io/part-of: music-store
     spec:
       containers:
         - name: order-service
-          image: musicshop/order-service:1.0.0
+          image: vinaikumarp/order-service:v2.0.0
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8084 }]
           env:
