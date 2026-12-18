@@ -1,9 +1,8 @@
 # Terraform code for creating Kubernetes EKS Cluster
 
 #provider.tf
-
 provider "aws" {
-  region = "ap-northeast-1"
+  region = "ap-northe-1"
 }
 
 #resource.tf
@@ -20,7 +19,7 @@ resource "aws_vpc" "myvpc" {
 resource "aws_subnet" "subnet1" {
   vpc_id                  = aws_vpc.myvpc.id
   cidr_block              = "10.0.0.0/24"
-  availability_zone       = "ap-northeast-1a"
+  availability_zone       = "ap-northe-1a"
   map_public_ip_on_launch = true
   tags = {
     Name = "EKS-Subnet1"
@@ -30,7 +29,7 @@ resource "aws_subnet" "subnet1" {
 resource "aws_subnet" "subnet2" {
   vpc_id                  = aws_vpc.myvpc.id
   cidr_block              = "10.0.1.0/24"
-  availability_zone       = "ap-northeast-1c"
+  availability_zone       = "ap-northe-1c"
   map_public_ip_on_launch = true
   tags = {
     Name = "EKS-Subnet2"
@@ -202,7 +201,7 @@ resource "aws_eks_node_group" "mynodegroup2" {
   node_group_name = "my-eks-node-group2"
   node_role_arn   = aws_iam_role.nodegroup_role.arn
   subnet_ids      = [aws_subnet.subnet1.id, aws_subnet.subnet2.id]
-  ami_type        = "AL2023_x86_64_STANDARD"
+  ami_type        = "xxxxxxxxxxx"
 
   launch_template {
     id      = aws_launch_template.eks-launch-template.id
@@ -225,6 +224,6 @@ resource "aws_eks_node_group" "mynodegroup2" {
 }
 
 output "configured" {
-  value = "aws eks update-kubeconfig --name ${aws_eks_cluster.mycluster.name} --region ap-northeast-1"
+  value = "aws eks update-kubeconfig --name ${aws_eks_cluster.mycluster.name} --region ap-northe-1"
 }
 
